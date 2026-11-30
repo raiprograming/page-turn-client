@@ -1,6 +1,7 @@
 import { Button, CircularProgress, IconButton, Rating, Typography } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import ShareIcon from '@mui/icons-material/Share';
 import readStyles from '../Read/read.module.css';
 import styles from './ReadBook.module.css';
 import ReadingView from './ReadingView';
@@ -9,12 +10,14 @@ import useReadBook from './use-read-book';
 function ReadBook() {
     const {
         book,
+        totalPages,
         loading,
         errorMessage,
         coverImageUrl,
         aboutParagraphs,
         footerDetails,
         handleBack,
+        handleShare,
         isReading,
         startReading,
     } = useReadBook();
@@ -37,12 +40,25 @@ function ReadBook() {
             {loading && <CircularProgress size={28} sx={{ color: 'var(--primary-color)', alignSelf: 'center', mt: 4 }} />}
             {!loading && errorMessage && <Typography color="error">{errorMessage}</Typography>}
 
-            {!loading && showReadingView && <ReadingView pages={book.pages ?? []} />}
+            {!loading && showReadingView && (
+                <ReadingView
+                    pages={book.pages ?? []}
+                    totalPages={totalPages}
+                    coverImageUrl={coverImageUrl}
+                    readDuration={book.readDuration}
+                    bookName={book.name}
+                />
+            )}
 
             {!loading && book && !showReadingView && (
                 <>
                     <div className={styles.content}>
-                        {coverImageUrl && <img src={coverImageUrl} alt={book.name} className={styles.cover} />}
+                        <div className={styles.coverWrap}>
+                            {coverImageUrl && <img src={coverImageUrl} alt={book.name} className={styles.cover} />}
+                            <IconButton aria-label="Share book" size="small" onClick={handleShare} className={styles.shareButton}>
+                                <ShareIcon fontSize="small" />
+                            </IconButton>
+                        </div>
                         <div>
                             <h2 className={styles.bookTitle}>{book.name}</h2>
                             <p className={styles.author}>{book.authorName}</p>

@@ -1,4 +1,5 @@
-import { Alert, Box, Button, IconButton, Link as MuiLink, Snackbar, TextField, Typography } from '@mui/material';
+import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, IconButton, Link as MuiLink, Snackbar, TextField, Typography } from '@mui/material';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
@@ -180,6 +181,8 @@ function BookPage() {
     const {
         book,
         pages,
+        expandedKey,
+        handleAccordionChange,
         loading,
         errorMessage,
         toastMessage,
@@ -222,17 +225,31 @@ function BookPage() {
                 </Box>
             )}
 
-            {pages.map((pageEntry) => (
-                <Form
+            {pages.map((pageEntry, index) => (
+                <Accordion
                     key={pageEntry.key}
-                    id={`book-page-${pageEntry.key}`}
-                    validationSchema={pageValidationSchema}
-                    initialValue={pageEntry.initialValues}
-                    onSubmit={handleSavePage(pageEntry.key)}
-                    // onSubmit={test}
+                    expanded={expandedKey === pageEntry.key}
+                    onChange={handleAccordionChange(pageEntry.key)}
+                    disableGutters
+                    className={styles.accordion}
                 >
-                    <PageFormFields formId={`book-page-${pageEntry.key}`} onRemovePage={handleRemovePage(pageEntry.key)} />
-                </Form>
+                    <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls={`book-page-${pageEntry.key}-content`}>
+                        <Typography className={styles.accordionTitle}>Page {index + 1}</Typography>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                        <Form
+                            id={`book-page-${pageEntry.key}`}
+                            validationSchema={pageValidationSchema}
+                            initialValue={pageEntry.initialValues}
+                            onSubmit={handleSavePage(pageEntry.key)}
+                        >
+                            <PageFormFields
+                                formId={`book-page-${pageEntry.key}`}
+                                onRemovePage={handleRemovePage(pageEntry.key)}
+                            />
+                        </Form>
+                    </AccordionDetails>
+                </Accordion>
             ))}
 
             <Button

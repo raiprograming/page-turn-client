@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type SyntheticEvent } from 'react';
 import type { FormikHelpers } from 'formik';
 import { ASSET_ENDPOINTS, assetService, bookService, type Book, type BookDetails, type BookPage } from '../../../../api';
 import { API_BASE_URL } from '../../../../api/config';
@@ -79,6 +79,7 @@ function useBookPage(bookId: string | undefined) {
     const [toastMessage, setToastMessage] = useState('');
     const [toastSeverity, setToastSeverity] = useState<'success' | 'error'>('success');
     const [isToastOpen, setIsToastOpen] = useState(false);
+    const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
     useEffect(() => {
         if (!bookId) {
@@ -137,7 +138,9 @@ function useBookPage(bookId: string | undefined) {
 
     // Adds a blank page form; it is only persisted once the user saves it.
     const handleAddPage = () => {
-        setPages((previousPages) => [...previousPages, { key: generateKey(), initialValues: emptyPageValues }]);
+        const key = generateKey();
+        setPages((previousPages) => [...previousPages, { key, initialValues: emptyPageValues }]);
+        setExpandedKey(key);
     };
 
     const handleRemovePage = (key: string) => async () => {
@@ -224,8 +227,14 @@ function useBookPage(bookId: string | undefined) {
             }
         };
 
+    const handleAccordionChange = (key: string) => (_event: SyntheticEvent, isExpanded: boolean) => {
+        setExpandedKey(isExpanded ? key : null);
+    };
+
     return {
         book,
+        expandedKey,
+        handleAccordionChange,
         pages,
         loading,
         errorMessage,

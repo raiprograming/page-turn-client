@@ -144,3 +144,141 @@
     margin-left: auto;
     color: var(--primary-color);
 }
+
+.completeBody {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    overflow-y: auto;
+    text-align: center;
+}
+
+.completeImage {
+    width: 55%;
+    max-width: 220px;
+    border-radius: 4px;
+    box-shadow: 0 12px 24px rgb(0 0 0 / 20%);
+}
+
+.completeLabel {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+.completeQuote {
+    margin: 0;
+    color: var(--text-h);
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.completeHeader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--text-h);
+}
+
+.completeHeaderLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-h);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+}
+
+.completeHeaderLabel::before,
+.completeHeaderLabel::after {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    content: '';
+}
+
+.completeIcon {
+    height: 24px;
+}
+
+.journeyStats {
+    display: flex;
+    width: 100%;
+    border-top: 2px solid var(--text-h);
+    border-bottom: 2px solid var(--text-h);
+}
+
+.journeyStat {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 8px;
+}
+
+.journeyStat + .journeyStat {
+    border-left: 2px solid var(--text-h);
+}
+
+.journeyLabel {
+    color: var(--text);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.journeyValue {
+    color: var(--text-h);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.fullStory {
+    margin: 8px 0 0;
+    color: var(--text-h);
+    font-size: 20px;
+}
+
+.originalButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid var(--primary-color);
+    border-radius: 999px;
+    color: var(--primary-color);
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.backLink {
+    padding: 0 0 calc(12px + env(safe-area-inset-bottom));
+    border: none;
+    background: none;
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 15px;
+    cursor: pointer;
+}

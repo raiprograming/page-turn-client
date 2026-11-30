@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { bookService, type BookDetails } from '../../api';
+import { shareContent } from '../../helpers/share';
 import { buildAssetUrl } from '../Admin/Books/use-books';
 
 function useReadBook() {
@@ -48,6 +49,10 @@ function useReadBook() {
     }, [meta]);
 
     const handleBack = () => navigate('/read');
+    const handleShare = async () => {
+        if (!book) return;
+        await shareContent({ url: window.location.href });
+    };
     const startReading = () => setIsReading(true);
 
     const aboutParagraphs = (book?.aboutTheBook ?? '')
@@ -63,14 +68,18 @@ function useReadBook() {
           ].filter(Boolean)
         : [];
 
+    const totalPages = book?.pages?.length ?? 0;
+
     return {
         book,
+        totalPages,
         loading,
         errorMessage,
         coverImageUrl: buildAssetUrl(book?.image?.[0]?.name || ""),
         aboutParagraphs,
         footerDetails,
         handleBack,
+        handleShare,
         isReading,
         startReading,
     };

@@ -11,7 +11,7 @@ export interface TinderCardApi {
     restoreCard: () => Promise<void>;
 }
 
-function useReadingView(pages: BookPage[]) {
+function useReadingView(pages: BookPage[], totalPages: number) {
     const navigate = useNavigate();
     const cardRef = useRef<TinderCardApi | null>(null);
     const lastWheelTimeRef = useRef(0);
@@ -52,7 +52,6 @@ function useReadingView(pages: BookPage[]) {
         };
     }, [pageIndex]);
 
-    const totalPages = pages.length;
     const currentPage = pages[pageIndex] ?? null;
     const isFirstPage = pageIndex === 0;
     const isLastPage = pageIndex >= totalPages - 1;
@@ -93,12 +92,14 @@ function useReadingView(pages: BookPage[]) {
     };
 
     const handleExit = () => navigate('/read');
+    const showCompletion = totalPages > 0 && isLastPage;
 
     return {
         cardRef,
         bodyRef,
         currentPage,
         isLastPage,
+        showCompletion,
         progressPercent,
         pageLabel,
         preventSwipe,

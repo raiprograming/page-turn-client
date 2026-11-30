@@ -5,18 +5,24 @@ import type { BookPage } from '../../api';
 import { buildAssetUrl } from '../Admin/Books/use-books';
 import readStyles from '../Read/read.module.css';
 import styles from './ReadingView.module.css';
+import PageturnTextIcon from '../../assets/pageturn-text-icon.svg';
 import useReadingView from './use-reading-view';
 
 interface ReadingViewProps {
     pages: BookPage[];
+    totalPages: number;
+    coverImageUrl: string;
+    readDuration: string;
+    bookName: string;
 }
 
-function ReadingView({ pages }: ReadingViewProps) {
+function ReadingView({ pages, totalPages, coverImageUrl, readDuration, bookName }: ReadingViewProps) {
     const {
         cardRef,
         bodyRef,
         currentPage,
         isLastPage,
+        showCompletion,
         progressPercent,
         pageLabel,
         preventSwipe,
@@ -24,9 +30,49 @@ function ReadingView({ pages }: ReadingViewProps) {
         handleTurnPage,
         handleWheel,
         handleExit,
-    } = useReadingView(pages);
+    } = useReadingView(pages, totalPages);
 
     const imageName = currentPage?.image?.[0]?.name;
+
+    if (showCompletion && currentPage) {
+        const lastImageUrl = imageName ? buildAssetUrl(imageName) : coverImageUrl;
+
+        return (
+            <div className={styles.root}>
+                <div className={styles.completeHeader}>
+                    <span className={styles.completeHeaderLabel}>Readers Room</span>
+                </div>
+                <div className={styles.completeBody}>
+                    {lastImageUrl && <img src={lastImageUrl} alt={bookName} className={styles.completeImage} draggable={false} />}
+                    <p className={styles.completeLabel}>Your Journey is complete</p>
+                    <p className={styles.completeQuote}>{currentPage.summary}</p>
+                    <img src={PageturnTextIcon} alt="PageTurn" className={styles.completeIcon} />
+                    <div className={styles.journeyStats}>
+                        <div className={styles.journeyStat}>
+                            <span className={styles.journeyLabel}>The full novel</span>
+                            <span className={styles.journeyValue}>A few hours</span>
+                        </div>
+                        <div className={styles.journeyStat}>
+                            <span className={styles.journeyLabel}>Your PageTurn Journey</span>
+                            <span className={styles.journeyValue}>{readDuration}</span>
+                        </div>
+                    </div>
+                    <p className={styles.fullStory}>Want the full story?</p>
+                    <a
+                        className={styles.originalButton}
+                        href={`https://www.google.com/search?q=${encodeURIComponent(bookName)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        Read the Original Book <ArrowForwardIcon fontSize="small" />
+                    </a>
+                    <button type="button" className={styles.backLink} onClick={handleExit}>
+                        Back to Readers Room
+                    </button>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className={styles.root} onWheel={handleWheel}>

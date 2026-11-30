@@ -32,6 +32,17 @@
     gap: 4px;
 }
 
+.coverWrap {
+    position: relative;
+}
+
+.shareButton {
+    position: absolute !important;
+    top: 0;
+    right: 0;
+    color: var(--primary-color) !important;
+}
+
 .cover {
     display: block;
     align-self: center;

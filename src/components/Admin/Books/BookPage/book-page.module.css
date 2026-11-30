@@ -148,3 +148,17 @@
         grid-column: 1 / -1;
     }
 }
+
+.accordion {
+    border: 1px solid var(--border);
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+
+.accordion::before {
+    display: none;
+}
+
+.accordionTitle {
+    font-weight: 700 !important;
+}
