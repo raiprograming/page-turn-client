@@ -19,12 +19,12 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          {/* <Route element={<ProtectedUserRoute />}> */}
+          <Route element={<ProtectedUserRoute />}>
             <Route path="/read" element={<Read />} />
             <Route path="/read/:meta" element={<ReadBook />} />
             <Route path="/intelligence" element={<Intelligence />} />
             <Route path="/intelligence/:meta" element={<IntelligenceDetail />} />
-          {/* </Route> */}
+          </Route>
           <Route path="/profile" element={<Profile />} />
           <Route path="/admin" element= {<ProtectedAdminRoute />}>
             <Route path="books" element={<Books />} />
