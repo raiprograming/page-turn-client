@@ -49,9 +49,14 @@ function useReadBook() {
     }, [meta]);
 
     const handleBack = () => navigate('/read');
+
     const handleShare = async () => {
-        if (!book) return;
-        await shareContent({ url: window.location.href });
+        if (!book || !meta) return;
+
+        // The link preview (cover, title, description) is built by the target app from the page's Open Graph tags.
+        const url = `${window.location.origin}/read/${meta}`;
+
+        await shareContent({ text: `Read it here: ${url}`, url });
     };
     const startReading = () => setIsReading(true);
 

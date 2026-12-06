@@ -8,6 +8,7 @@ import Intelligence from './components/Intelligence/Intelligence';
 import IntelligenceDetail from './components/IntelligenceDetail/IntelligenceDetail';
 import Books from './components/Admin/Books/Books';
 import ProtectedAdminRoute from './hooks/ProtectedAdminRoute';
+import ProtectedUserRoute from './hooks/ProtectedUserRoute';
 import News from './components/Admin/News/News';
 import Read from './components/Read/Read';
 import ReadBook from './components/ReadBook/ReadBook';
@@ -18,10 +19,12 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="/read" element={<Read />} />
-          <Route path="/read/:meta" element={<ReadBook />} />
-          <Route path="/intelligence" element={<Intelligence />} />
-          <Route path="/intelligence/:meta" element={<IntelligenceDetail />} />
+          {/* <Route element={<ProtectedUserRoute />}> */}
+            <Route path="/read" element={<Read />} />
+            <Route path="/read/:meta" element={<ReadBook />} />
+            <Route path="/intelligence" element={<Intelligence />} />
+            <Route path="/intelligence/:meta" element={<IntelligenceDetail />} />
+          {/* </Route> */}
           <Route path="/profile" element={<Profile />} />
           <Route path="/admin" element= {<ProtectedAdminRoute />}>
             <Route path="books" element={<Books />} />

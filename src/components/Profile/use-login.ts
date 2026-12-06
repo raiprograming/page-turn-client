@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
 import { authService } from '../../api';
 
+// Returns the URL the user originally tried to open (saved by ProtectedUserRoute), defaulting to home.
+const consumeRedirectPath = () => {
+    const path = sessionStorage.getItem('postLoginRedirect');
+    sessionStorage.removeItem('postLoginRedirect');
+    return path && path.startsWith('/') ? path : '/';
+};
+
 function useLogin(code: string) {
     const [isLoggingIn, setIsLoggingIn] = useState(false);
     const [loginError, setLoginError] = useState<string | null>(null);
@@ -24,7 +31,7 @@ function useLogin(code: string) {
             }
 
             localStorage.setItem('userInfo', JSON.stringify(userInfo));
-            window.location.href = '/'; // Redirect to the home page after successful login
+            window.location.href = consumeRedirectPath(); // Back to the originally requested page, else home
         } catch (error) {
             console.error('Error during login:', error);
         }
@@ -53,7 +60,7 @@ function useLogin(code: string) {
             };
 
             localStorage.setItem('userInfo', JSON.stringify(userInfo));
-            window.location.href = '/'; // Redirect to the home page after successful login
+            window.location.href = consumeRedirectPath(); // Back to the originally requested page, else home
         } catch (error) {
             console.error('Error during email login:', error);
             setLoginError('Something went wrong. Please try again.');

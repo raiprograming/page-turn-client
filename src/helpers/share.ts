@@ -4,9 +4,11 @@ export interface ShareContent {
     url: string;
 }
 
-// Uses the native share sheet when available, otherwise copies the url to the clipboard.
+// Uses the native share sheet when available, otherwise copies the text (or url) to the clipboard.
+// When `text` already contains the url, it is not sent separately (avoids duplicated links).
 export async function shareContent({ title, text, url }: ShareContent) {
-    const shareData: ShareData = { title, text, url };
+    const textHasUrl = !!text?.includes(url);
+    const shareData: ShareData = textHasUrl ? { title, text } : { title, text, url };
 
     try {
         if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
@@ -15,7 +17,7 @@ export async function shareContent({ title, text, url }: ShareContent) {
         }
 
         if (navigator.clipboard?.writeText) {
-            await navigator.clipboard.writeText(url);
+            await navigator.clipboard.writeText(textHasUrl ? text! : url);
         }
     } catch (error: unknown) {
         if (error instanceof DOMException && error.name === 'AbortError') {
