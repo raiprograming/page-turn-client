@@ -7,6 +7,7 @@ import readStyles from '../Read/read.module.css';
 import styles from './ReadingView.module.css';
 import PageturnTextIcon from '../../assets/pageturn-text-icon.svg';
 import useReadingView from './use-reading-view';
+import OrderBookModal from './OrderBook/OrderBookModal';
 
 interface ReadingViewProps {
     pages: BookPage[];
@@ -14,9 +15,11 @@ interface ReadingViewProps {
     coverImageUrl: string;
     readDuration: string;
     bookName: string;
+    authorName: string;
+    categories: string[];
 }
 
-function ReadingView({ pages, totalPages, coverImageUrl, readDuration, bookName }: ReadingViewProps) {
+function ReadingView({ pages, totalPages, coverImageUrl, readDuration, bookName, authorName, categories }: ReadingViewProps) {
     const {
         cardRef,
         bodyRef,
@@ -30,6 +33,9 @@ function ReadingView({ pages, totalPages, coverImageUrl, readDuration, bookName 
         handleTurnPage,
         handleWheel,
         handleExit,
+        isOrderOpen,
+        handleOrderOpen,
+        handleOrderClose,
     } = useReadingView(pages, totalPages);
 
     const imageName = currentPage?.image?.[0]?.name;
@@ -58,18 +64,21 @@ function ReadingView({ pages, totalPages, coverImageUrl, readDuration, bookName 
                         </div>
                     </div>
                     <p className={styles.fullStory}>Want the full story?</p>
-                    <a
-                        className={styles.originalButton}
-                        href={`https://www.google.com/search?q=${encodeURIComponent(bookName)}`}
-                        target="_blank"
-                        rel="noreferrer"
-                    >
+                    <button type="button" className={styles.originalButton} onClick={handleOrderOpen}>
                         Read the Original Book <ArrowForwardIcon fontSize="small" />
-                    </a>
+                    </button>
                     <button type="button" className={styles.backLink} onClick={handleExit}>
                         Back to Readers Room
                     </button>
                 </div>
+                <OrderBookModal
+                    open={isOrderOpen}
+                    onClose={handleOrderClose}
+                    title={bookName}
+                    author={authorName}
+                    categories={categories}
+                    coverImageUrl={coverImageUrl}
+                />
             </div>
         );
     }

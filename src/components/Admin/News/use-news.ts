@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import type { FormikHelpers } from 'formik';
 import {
     ASSET_ENDPOINTS,
@@ -11,6 +10,7 @@ import {
 } from '../../../api';
 import { API_BASE_URL } from '../../../api/config';
 import { useAppSelector } from '../../../store/hooks';
+import useToast from '../../Toast/use-toast';
 
 export interface NewsFormValues {
     title: string;
@@ -98,23 +98,16 @@ function buildNewsRequestBody(values: NewsFormValues, image: NewsRequestBody['im
 }
 
 function useNews(onNewsAdded?: () => void) {
-    const [toastMessage, setToastMessage] = useState('');
-    const [toastSeverity, setToastSeverity] = useState<'success' | 'error'>('success');
-    const [isToastOpen, setIsToastOpen] = useState(false);
+    const { showToast } = useToast();
     const userInfo = useAppSelector((state) => state.user.userInfo);
 
-    const closeToast = () => {
-        setIsToastOpen(false);
-    };
 
     const handleSubmitNews = async (values: NewsFormValues, formikHelpers: FormikHelpers<NewsFormValues>) => {
         try {
             const createdBy = userInfo?.userId;
 
             if (!createdBy) {
-                setToastSeverity('error');
-                setToastMessage('User id is required to create news.');
-                setIsToastOpen(true);
+                showToast('User id is required to create news.', 'error');
                 return;
             }
 
@@ -136,27 +129,21 @@ function useNews(onNewsAdded?: () => void) {
             const response = await newsService.addNews(newsRequestBody);
 
             if (response && typeof response === 'object' && 'error' in response && response.error) {
-                setToastSeverity('error');
-                setToastMessage(response.error);
-                setIsToastOpen(true);
+                showToast(response.error, 'error');
                 return;
             }
 
-            setToastSeverity('success');
-            setToastMessage('News added successfully.');
-            setIsToastOpen(true);
+            showToast('News added successfully.', 'success');
 
             // Empty the form fields and pull the latest news list from the db.
             formikHelpers.resetForm();
             onNewsAdded?.();
         } catch (error: unknown) {
-            setToastSeverity('error');
-            setToastMessage(error instanceof Error ? error.message : 'Failed to add news.');
-            setIsToastOpen(true);
+            showToast(error instanceof Error ? error.message : 'Failed to add news.', 'error');
         }
     };
 
-    return { handleSubmitNews, toastMessage, toastSeverity, isToastOpen, closeToast };
+    return { handleSubmitNews };
 }
 
 export default useNews;

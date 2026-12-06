@@ -4,6 +4,7 @@ import classnames from "./admin-layout.module.css";
 const adminTabs = [
   { label: "News", href: "/admin/news" },
   { label: "Books", href: "/admin/books" },
+  { label: "Requests", href: "/admin/requests" },
 ];
 
 function AdminLayout({ children }: { children: React.ReactNode }) {

@@ -3,8 +3,10 @@ import { useParams } from 'react-router';
 import { newsService, type NewsListItem } from '../../api';
 import { buildAssetUrl } from '../Admin/News/use-news';
 import { shareNews } from '../Intelligence/share-news';
+import useToast from '../Toast/use-toast';
 
 function useIntelligenceDetail() {
+    const { showToast } = useToast();
     const { meta: newsId } = useParams<{ meta: string }>();
 
     const [news, setNews] = useState<NewsListItem | null>(null);
@@ -60,16 +62,10 @@ function useIntelligenceDetail() {
         return imageName ? buildAssetUrl(imageName) : '';
     };
 
-    const [isToastOpen, setIsToastOpen] = useState(false);
-    const [toastMessage, setToastMessage] = useState('');
 
-    const closeToast = () => {
-        setIsToastOpen(false);
-    };
 
     const handleSave = () => {
-        setToastMessage('Intelligence saved for you');
-        setIsToastOpen(true);
+        showToast('Intelligence saved for you');
     };
 
     const handleShare = async () => {
@@ -87,9 +83,6 @@ function useIntelligenceDetail() {
         getCoverImageUrl,
         handleSave,
         handleShare,
-        isToastOpen,
-        toastMessage,
-        closeToast,
     };
 }
 

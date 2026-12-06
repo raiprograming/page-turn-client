@@ -1,4 +1,4 @@
-import { Alert, Box, Button, Divider, Link, Snackbar, TextField, Typography } from '@mui/material';
+import { Box, Button, Divider, Link, TextField, Typography } from '@mui/material';
 import type { ChangeEvent } from 'react';
 import { object, string, mixed } from 'yup';
 import type { HyperParameterOption } from '../../../api';
@@ -235,7 +235,7 @@ export function NewsFormFields({ formId, disabled = false }: NewsFormFieldsProps
 
 function News() {
     const { newsList, page, totalPages, loading, errorMessage, handlePageChange, handleRefresh } = useNewsList();
-    const { handleSubmitNews, toastMessage, toastSeverity, isToastOpen, closeToast } = useNews(handleRefresh);
+    const { handleSubmitNews } = useNews(handleRefresh);
 
     return (
         <Box className={styles.page}>
@@ -265,16 +265,6 @@ function News() {
                 handleRefresh={handleRefresh}
             />
 
-            <Snackbar
-                open={isToastOpen}
-                autoHideDuration={4000}
-                onClose={closeToast}
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-            >
-                <Alert onClose={closeToast} severity={toastSeverity} variant="filled" sx={{ width: '100%' }}>
-                    {toastMessage}
-                </Alert>
-            </Snackbar>
         </Box>
     );
 }

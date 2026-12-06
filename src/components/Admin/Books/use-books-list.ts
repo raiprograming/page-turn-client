@@ -11,6 +11,9 @@ function useBooksList() {
     const [loading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
     const [refreshIndex, setRefreshIndex] = useState(0);
+    const [bookToDelete, setBookToDelete] = useState<Book | null>(null);
+    const [isDeleting, setIsDeleting] = useState(false);
+    const [deleteError, setDeleteError] = useState('');
 
     useEffect(() => {
         let isActive = true;
@@ -63,6 +66,48 @@ function useBooksList() {
         setRefreshIndex((previousRefreshIndex) => previousRefreshIndex + 1);
     };
 
+    const openDeleteDialog = (book: Book) => {
+        setBookToDelete(book);
+        setDeleteError('');
+    };
+
+    const closeDeleteDialog = () => {
+        if (!isDeleting) {
+            setBookToDelete(null);
+            setDeleteError('');
+        }
+    };
+
+    const confirmDelete = async () => {
+        if (!bookToDelete) {
+            return;
+        }
+
+        setIsDeleting(true);
+        setDeleteError('');
+
+        try {
+            const response = await bookService.deleteBook(bookToDelete._id);
+
+            if (bookService.isBookError(response)) {
+                throw new Error(response.error);
+            }
+
+            setBookToDelete(null);
+
+            // Step back a page when the last book on it was removed.
+            if (booksList.length === 1 && page > 1) {
+                setPage(page - 1);
+            }
+
+            setRefreshIndex((previousRefreshIndex) => previousRefreshIndex + 1);
+        } catch (error: unknown) {
+            setDeleteError(error instanceof Error ? error.message : 'Failed to delete book.');
+        } finally {
+            setIsDeleting(false);
+        }
+    };
+
     return {
         booksList,
         page,
@@ -71,6 +116,12 @@ function useBooksList() {
         errorMessage,
         handlePageChange,
         handleRefresh,
+        bookToDelete,
+        isDeleting,
+        deleteError,
+        openDeleteDialog,
+        closeDeleteDialog,
+        confirmDelete,
     };
 }
 

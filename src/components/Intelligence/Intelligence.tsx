@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import TinderCard from 'react-tinder-card';
 import { Link } from 'react-router';
-import { Alert, Box, Snackbar, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import LightbulbOutlinedIcon from '@mui/icons-material/LightbulbOutlined';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
@@ -29,9 +29,6 @@ function Intelligence() {
         getCoverImageUrl,
         reloadFromStart,
         exitSpecificView,
-        isToastOpen,
-        toastMessage,
-        closeToast,
     } = useIntelligence();
     const cardRef = useRef<TinderCardApi | null>(null);
 
@@ -51,19 +48,6 @@ function Intelligence() {
     const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
         handleScroll(event.deltaX);
     };
-
-    const renderToast = () => (
-        <Snackbar
-            open={isToastOpen}
-            autoHideDuration={4000}
-            onClose={closeToast}
-            anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-        >
-            <Alert onClose={closeToast} severity="success" variant="filled" sx={{ width: '100%' }}>
-                {toastMessage}
-            </Alert>
-        </Snackbar>
-    );
 
     if (loading) {
         return (
@@ -150,7 +134,6 @@ function Intelligence() {
                     </Box>
                 </Box>
             </TinderCard>
-            {renderToast()}
         </Box>
     );
 }

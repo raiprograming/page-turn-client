@@ -1,4 +1,4 @@
-import { Alert, Box, Snackbar, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import LightbulbOutlinedIcon from '@mui/icons-material/LightbulbOutlined';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined';
@@ -6,20 +6,7 @@ import useIntelligenceDetail from './use-intelligence-detail';
 import styles from './IntelligenceDetails.module.css';
 
 function IntelligenceDetail() {
-    const { news, loading, errorMessage, getCoverImageUrl, handleSave, handleShare, isToastOpen, toastMessage, closeToast } = useIntelligenceDetail();
-
-    const renderToast = () => (
-        <Snackbar
-            open={isToastOpen}
-            autoHideDuration={4000}
-            onClose={closeToast}
-            anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-        >
-            <Alert onClose={closeToast} severity="success" variant="filled" sx={{ width: '100%' }}>
-                {toastMessage}
-            </Alert>
-        </Snackbar>
-    );
+    const { news, loading, errorMessage, getCoverImageUrl, handleSave, handleShare } = useIntelligenceDetail();
 
     if (loading) {
         return (
@@ -82,7 +69,6 @@ function IntelligenceDetail() {
                     </button>
                 </Box>
             </Box>
-            {renderToast()}
         </Box>
     );
 }

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import type { FormikHelpers } from 'formik';
 import {
     ASSET_ENDPOINTS,
@@ -9,6 +8,7 @@ import {
     type HyperParameterOption,
 } from '../../../api';
 import { API_BASE_URL } from '../../../api/config';
+import useToast from '../../Toast/use-toast';
 
 export interface BookFormValues {
     name: string;
@@ -58,13 +58,8 @@ function buildBookRequestBody(values: BookFormValues, image: AddBookRequestBody[
 }
 
 function useBooks(onBookAdded?: () => void) {
-    const [toastMessage, setToastMessage] = useState('');
-    const [toastSeverity, setToastSeverity] = useState<'success' | 'error'>('success');
-    const [isToastOpen, setIsToastOpen] = useState(false);
+    const { showToast } = useToast();
 
-    const closeToast = () => {
-        setIsToastOpen(false);
-    };
 
     const handleSubmitBook = async (values: BookFormValues, formikHelpers: FormikHelpers<BookFormValues>) => {
         try {
@@ -86,27 +81,21 @@ function useBooks(onBookAdded?: () => void) {
             const response = await bookService.addBook(bookRequestBody);
 
             if (bookService.isBookError(response)) {
-                setToastSeverity('error');
-                setToastMessage(response.error);
-                setIsToastOpen(true);
+                showToast(response.error, 'error');
                 return;
             }
 
-            setToastSeverity('success');
-            setToastMessage('Book added successfully.');
-            setIsToastOpen(true);
+            showToast('Book added successfully.', 'success');
 
             // Empty the form fields and pull the latest book list from the db.
             formikHelpers.resetForm();
             onBookAdded?.();
         } catch (error: unknown) {
-            setToastSeverity('error');
-            setToastMessage(error instanceof Error ? error.message : 'Failed to add book.');
-            setIsToastOpen(true);
+            showToast(error instanceof Error ? error.message : 'Failed to add book.', 'error');
         }
     };
 
-    return { handleSubmitBook, toastMessage, toastSeverity, isToastOpen, closeToast };
+    return { handleSubmitBook };
 }
 
 export default useBooks;

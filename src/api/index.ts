@@ -9,6 +9,18 @@ export * as hyperParameterService from './services/hyper-parameters.service';
 export * as assetService from './services/asset.service';
 export * as newsService from './services/news.service';
 export * as bookService from './services/book.service';
+export * as userRequestService from './services/user-request.service';
+export type {
+  AddUserRequestBody,
+  AddUserRequestResponse,
+  UserRequest,
+  UserRequestListItem,
+  ListUserRequestsData,
+  ListUserRequestsRequestBody,
+  ListUserRequestsResponse,
+  UserRequestType,
+  UserRequestErrorResponse,
+} from './services/user-request.service';
 export type {
   AddBookRequestBody,
   AddOrUpdateBookPageRequestBody,
@@ -19,6 +31,7 @@ export type {
   BookImage,
   BookPage,
   DeleteBookPageRequestBody,
+  DeleteBookRequestBody,
   ListBooksRequestBody,
 } from './services/book.service';
 export type { HyperParameterOption } from './services/hyper-parameters.service';

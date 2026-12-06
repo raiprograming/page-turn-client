@@ -18,7 +18,7 @@
 }
 
 .logo {
-    width: 80px;
+    width: 96px;
     height: auto;
 }
 
@@ -31,7 +31,7 @@
     margin: 0;
     text-align: center;
     color: #6b7280;
-    font-size: 8px;
+    font-size: 14px;
 }
 
 .loginForm {
@@ -81,11 +81,31 @@
 }
 
 .socialButtons {
-    width: 100%;
+    width: calc(100% - 48px);
+    max-width: 300px;
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
+
+.loginPage {
+    min-height: calc(100dvh - 140px);
+    align-items: flex-start;
+    padding-top: 48px;
+    box-sizing: border-box;
+    background: radial-gradient(circle at 50% 0%, rgba(230, 81, 0, 0.12), transparent 60%), #fdf8f1;
+}
+
+.tagline {
+    margin: 0;
+    text-align: center;
+    color: #374151;
+    font-size: 15px;
+    max-width: 300px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
 
 .socialButton {
     width: 100%;
@@ -172,10 +192,6 @@
 @media (min-width: 768px) {
     .loginCard {
         padding: 40px 36px;
-    }
-
-    .socialButtons {
-        flex-direction: row;
     }
 
     .profileCard {

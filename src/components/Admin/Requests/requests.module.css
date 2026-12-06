@@ -1,0 +1,135 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 16px 32px;
+    background: #f8fafc;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.title {
+    color: var(--text-h);
+    font-weight: 700 !important;
+}
+
+.countChip,
+.typeChip {
+    background: rgba(230, 81, 0, 0.1) !important;
+    color: var(--primary-color) !important;
+    font-weight: 600 !important;
+}
+
+.statusText {
+    color: var(--text);
+}
+
+.list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.card {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--shadow);
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.date {
+    color: var(--text);
+    font-size: 12px;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 0;
+}
+
+.field {
+    min-width: 0;
+}
+
+.label {
+    margin-bottom: 2px;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.value,
+.titleValue {
+    margin: 0;
+    color: var(--text-h);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.titleValue {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.json {
+    margin: 4px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f3f4f6;
+    font-size: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.paginationWrapper {
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+}
+
+.paginationWrapper :global(.Mui-selected) {
+    background-color: var(--primary-color) !important;
+    color: #fff !important;
+}
+
+@media (min-width: 768px) {
+    .page {
+        padding: 28px 24px 40px;
+        gap: 20px;
+    }
+
+    .list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fields {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fieldWide {
+        grid-column: 1 / -1;
+    }
+}

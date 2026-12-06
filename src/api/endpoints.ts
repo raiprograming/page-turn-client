@@ -26,8 +26,14 @@ export const NEWS_ENDPOINTS = {
 
 export const BOOK_ENDPOINTS = {
   add: '/books/add',
+  delete: '/books/delete',
   list: '/books/list',
   detail: '/books',
   addOrUpdatePage: '/books/pages/add',
   deletePage: '/books/page/delete',
+} as const;
+
+export const USER_REQUEST_ENDPOINTS = {
+  add: '/user_requests/add',
+  list: '/user_requests/list',
 } as const;

@@ -69,6 +69,11 @@ export interface DeleteBookPageRequestBody {
 }
 
 export type DeleteBookPageResponse = BookPage | BookErrorResponse;
+export interface DeleteBookRequestBody {
+  _id: string;
+}
+
+export type DeleteBookResponse = Book | BookErrorResponse;
 export type AddBookResponse = Book | BookErrorResponse;
 export type ListBooksResponse = Book[] | BookErrorResponse;
 export type GetBookDetailsResponse = BookDetails | BookErrorResponse;
@@ -104,6 +109,13 @@ export const addOrUpdateBookPage = async (
     BOOK_ENDPOINTS.addOrUpdatePage,
     body,
   );
+
+  return data;
+};
+
+export const deleteBook = async (bookId: string): Promise<DeleteBookResponse> => {
+  const body: DeleteBookRequestBody = { _id: bookId };
+  const { data } = await apiClient.post<DeleteBookResponse>(BOOK_ENDPOINTS.delete, body);
 
   return data;
 };

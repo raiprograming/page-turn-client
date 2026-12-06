@@ -47,6 +47,8 @@ function ReadBook() {
                     coverImageUrl={coverImageUrl}
                     readDuration={book.readDuration}
                     bookName={book.name}
+                    authorName={book.authorName}
+                    categories={book.category}
                 />
             )}
 

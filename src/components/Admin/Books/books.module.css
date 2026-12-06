@@ -127,6 +127,7 @@
 }
 
 .bookCard {
+    position: relative;
     display: flex;
     flex-direction: column;
     flex: 1 1 100%;
@@ -136,6 +137,20 @@
     border: 1px solid var(--border) !important;
     box-shadow: var(--shadow) !important;
     overflow: hidden;
+}
+
+.deleteIconButton {
+    position: absolute !important;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    color: #1f2937 !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+}
+
+.deleteDialogButton {
+    color: var(--primary-color) !important;
+    text-transform: none !important;
 }
 
 .coverWrapper {

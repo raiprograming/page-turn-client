@@ -1,4 +1,4 @@
-import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, IconButton, Link as MuiLink, Snackbar, TextField, Typography } from '@mui/material';
+import { Accordion, AccordionDetails, AccordionSummary, Box, Button, IconButton, Link as MuiLink, TextField, Typography } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
@@ -185,10 +185,6 @@ function BookPage() {
         handleAccordionChange,
         loading,
         errorMessage,
-        toastMessage,
-        toastSeverity,
-        isToastOpen,
-        closeToast,
         handleAddPage,
         handleRemovePage,
         handleSavePage,
@@ -262,16 +258,6 @@ function BookPage() {
                 Add page
             </Button>
 
-            <Snackbar
-                open={isToastOpen}
-                autoHideDuration={4000}
-                onClose={closeToast}
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-            >
-                <Alert onClose={closeToast} severity={toastSeverity} variant="filled" sx={{ width: '100%' }}>
-                    {toastMessage}
-                </Alert>
-            </Snackbar>
         </Box>
     );
 }

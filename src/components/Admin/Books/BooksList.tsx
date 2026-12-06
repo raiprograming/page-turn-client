@@ -1,4 +1,19 @@
-import { Box, Card, CardContent, Chip, Pagination, Rating, Typography } from '@mui/material';
+import {
+    Box,
+    Button,
+    Card,
+    CardContent,
+    Chip,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogContentText,
+    DialogTitle,
+    IconButton,
+    Pagination,
+    Rating,
+    Typography,
+} from '@mui/material';
 import CategoryOutlinedIcon from '@mui/icons-material/CategoryOutlined';
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import ScheduleOutlinedIcon from '@mui/icons-material/ScheduleOutlined';
@@ -7,6 +22,7 @@ import { Link } from 'react-router';
 import type { Book } from '../../../api';
 import styles from './books.module.css';
 import { buildAssetUrl } from './use-books';
+import { DeleteOutlineOutlined } from '@mui/icons-material';
 
 interface BooksListProps {
     booksList: Book[];
@@ -15,9 +31,28 @@ interface BooksListProps {
     loading: boolean;
     errorMessage: string;
     handlePageChange: (event: ChangeEvent<unknown>, nextPage: number) => void;
+    bookToDelete: Book | null;
+    isDeleting: boolean;
+    deleteError: string;
+    openDeleteDialog: (book: Book) => void;
+    closeDeleteDialog: () => void;
+    confirmDelete: () => void;
 }
 
-function BooksList({ booksList, page, totalPages, loading, errorMessage, handlePageChange }: BooksListProps) {
+function BooksList({
+    booksList,
+    page,
+    totalPages,
+    loading,
+    errorMessage,
+    handlePageChange,
+    bookToDelete,
+    isDeleting,
+    deleteError,
+    openDeleteDialog,
+    closeDeleteDialog,
+    confirmDelete,
+}: BooksListProps) {
     return (
         <Box className={styles.listSection}>
             <Typography variant="h5" className={styles.listTitle}>
@@ -49,6 +84,14 @@ function BooksList({ booksList, page, totalPages, loading, errorMessage, handleP
 
                         return (
                             <Card key={book._id ?? book.name} className={styles.bookCard}>
+                                <IconButton
+                                    aria-label={`Delete ${book.name}`}
+                                    size="small"
+                                    className={styles.deleteIconButton}
+                                    onClick={() => openDeleteDialog(book)}
+                                >
+                                    <DeleteOutlineOutlined fontSize="small" />
+                                </IconButton>
                                 <Link to={`/admin/books/${book._id ?? ''}`} className={styles.coverWrapper}>
                                     {coverImageUrl ? (
                                         <img src={coverImageUrl} alt={book.name} className={styles.coverImage} />
@@ -103,6 +146,28 @@ function BooksList({ booksList, page, totalPages, loading, errorMessage, handleP
                     <Pagination page={page} count={totalPages} onChange={handlePageChange} color="primary" />
                 </Box>
             )}
+
+            <Dialog open={Boolean(bookToDelete)} onClose={closeDeleteDialog} aria-labelledby="delete-book-title">
+                <DialogTitle id="delete-book-title">Delete book</DialogTitle>
+                <DialogContent>
+                    <DialogContentText>
+                        {bookToDelete ? `Do you really want to delete "${bookToDelete.name}"?` : 'Do you really want to delete?'}
+                    </DialogContentText>
+                    {deleteError && (
+                        <Typography variant="body2" color="error" sx={{ mt: 1 }}>
+                            {deleteError}
+                        </Typography>
+                    )}
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={closeDeleteDialog} disabled={isDeleting} color="inherit">
+                        Cancel
+                    </Button>
+                    <Button onClick={confirmDelete} disabled={isDeleting} className={styles.deleteDialogButton}>
+                        {isDeleting ? 'Deleting...' : 'Delete'}
+                    </Button>
+                </DialogActions>
+            </Dialog>
         </Box>
     );
 }

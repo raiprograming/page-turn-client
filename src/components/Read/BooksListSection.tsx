@@ -2,6 +2,7 @@ import { CircularProgress, Typography } from '@mui/material';
 import type { Ref } from 'react';
 import type { Book } from '../../api';
 import BookCard from './BookCard';
+import RequestBookForm from './RequestBook/RequestBookForm';
 import styles from './read.module.css';
 
 interface BooksListSectionProps {
@@ -28,7 +29,10 @@ function BooksListSection({
             {loading && books.length === 0 && <Typography className={styles.statusText}>Loading books...</Typography>}
             {errorMessage && <Typography color="error">{errorMessage}</Typography>}
             {!loading && !errorMessage && books.length === 0 && (
-                <Typography className={styles.statusText}>No books found.</Typography>
+                <>
+                    <Typography className={styles.statusText}>No books found.</Typography>
+                    <RequestBookForm key={searchValue} initialTitle={searchValue} />
+                </>
             )}
 
             {books.length > 0 && (

@@ -1,4 +1,4 @@
-import { Alert, Box, Button, Divider, IconButton, Rating, Snackbar, TextField, Typography } from '@mui/material';
+import { Box, Button, Divider, IconButton, Rating, TextField, Typography } from '@mui/material';
 import type { ChangeEvent } from 'react';
 import { array, number, object, string, mixed } from 'yup';
 import { Form, useForm } from '../../Form';
@@ -229,8 +229,22 @@ function BooksFormFields({ formId }: BooksFormFieldsProps) {
 }
 
 function Books() {
-    const { booksList, page, totalPages, loading, errorMessage, handlePageChange, handleRefresh } = useBooksList();
-    const { handleSubmitBook, toastMessage, toastSeverity, isToastOpen, closeToast } = useBooks(handleRefresh);
+    const {
+        booksList,
+        page,
+        totalPages,
+        loading,
+        errorMessage,
+        handlePageChange,
+        handleRefresh,
+        bookToDelete,
+        isDeleting,
+        deleteError,
+        openDeleteDialog,
+        closeDeleteDialog,
+        confirmDelete,
+    } = useBooksList();
+    const { handleSubmitBook } = useBooks(handleRefresh);
 
     return (
         <Box className={styles.page}>
@@ -257,18 +271,14 @@ function Books() {
                 loading={loading}
                 errorMessage={errorMessage}
                 handlePageChange={handlePageChange}
+                bookToDelete={bookToDelete}
+                isDeleting={isDeleting}
+                deleteError={deleteError}
+                openDeleteDialog={openDeleteDialog}
+                closeDeleteDialog={closeDeleteDialog}
+                confirmDelete={confirmDelete}
             />
 
-            <Snackbar
-                open={isToastOpen}
-                autoHideDuration={4000}
-                onClose={closeToast}
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-            >
-                <Alert onClose={closeToast} severity={toastSeverity} variant="filled" sx={{ width: '100%' }}>
-                    {toastMessage}
-                </Alert>
-            </Snackbar>
         </Box>
     );
 }

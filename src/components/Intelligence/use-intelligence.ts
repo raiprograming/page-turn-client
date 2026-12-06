@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router';
 import { newsService, type NewsListItem } from '../../api';
 import { buildAssetUrl } from '../Admin/News/use-news';
 import { shareNews } from './share-news';
+import useToast from '../Toast/use-toast';
 
 // Query param used to deep-link into a single news item, e.g. /intelligence?meta=<newsId>.
 const META_PARAM = 'meta';
@@ -13,6 +14,7 @@ const SCROLL_THROTTLE_MS = 600;
 const SCROLL_DELTA_THRESHOLD = 10;
 
 function useIntelligence() {
+    const { showToast } = useToast();
     const [searchParams, setSearchParams] = useSearchParams();
     const initialPage = Number(searchParams.get('page')) || 1;
     const metaNewsId = searchParams.get(META_PARAM);
@@ -183,16 +185,10 @@ function useIntelligence() {
         }
     };
 
-    const [isToastOpen, setIsToastOpen] = useState(false);
-    const [toastMessage, setToastMessage] = useState('');
 
-    const closeToast = () => {
-        setIsToastOpen(false);
-    };
 
     const handleSave = () => {
-        setToastMessage('Intelligence saved for you');
-        setIsToastOpen(true);
+        showToast('Intelligence saved for you');
     };
 
     const handleShare = async () => {
@@ -224,9 +220,6 @@ function useIntelligence() {
         getCoverImageUrl,
         reloadFromStart,
         exitSpecificView,
-        isToastOpen,
-        toastMessage,
-        closeToast,
     };
 }
 

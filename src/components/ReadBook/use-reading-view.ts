@@ -17,6 +17,7 @@ function useReadingView(pages: BookPage[], totalPages: number) {
     const lastWheelTimeRef = useRef(0);
     const bodyRef = useRef<HTMLDivElement | null>(null);
     const [pageIndex, setPageIndex] = useState(0);
+    const [isOrderOpen, setIsOrderOpen] = useState(false);
 
     // react-tinder-card translates the card on both axes for every touchmove, which makes the
     // card wobble while scrolling. Lock the gesture axis and hide vertical moves from the card.
@@ -92,6 +93,8 @@ function useReadingView(pages: BookPage[], totalPages: number) {
     };
 
     const handleExit = () => navigate('/read');
+    const handleOrderOpen = () => setIsOrderOpen(true);
+    const handleOrderClose = () => setIsOrderOpen(false);
     const showCompletion = totalPages > 0 && isLastPage;
 
     return {
@@ -107,6 +110,9 @@ function useReadingView(pages: BookPage[], totalPages: number) {
         handleTurnPage,
         handleWheel,
         handleExit,
+        isOrderOpen,
+        handleOrderOpen,
+        handleOrderClose,
     };
 }
 

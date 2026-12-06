@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Avatar, Box, Button, CircularProgress, TextField, Typography } from '@mui/material';
 import useLogin from './use-login';
 import useProfile from './use-profile';
@@ -7,24 +6,14 @@ import PhoneAndroidIcon from '@mui/icons-material/PhoneAndroid';
 import { useSearchParams } from 'react-router';
 import PageturnIcon from '../../assets/pageturn-icon.svg'
 import { authService } from '../../api';
-import UserRegister from './UserRegister/user-register';
 import './profile.css';
 
 function Profile() {
     const [searchParams] = useSearchParams();
     const code = searchParams.get('code');
 
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [isRegisterOpen, setIsRegisterOpen] = useState(false);
-
-    const { handleEmailLogin, isLoggingIn, loginError } = useLogin(code || '');
+    const { handlePhoneLogin } = useLogin(code || '');
     const { userInfo, handleLogout } = useProfile();
-
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        handleEmailLogin(email, password);
-    };
 
     const handleGoogleLogin = async () => {
         try {
@@ -94,7 +83,7 @@ function Profile() {
     }
 
     return (
-        <div className="loginContainer">
+        <div className="loginContainer loginPage">
             {
                 code ? (
                     <div className="loginContainer">
@@ -113,70 +102,25 @@ function Profile() {
                     Welcome to Page Turn
                 </Typography>
                 <Typography className="subtitle">
-                    Create your reader account in seconds
+                    Sign in to continue
                 </Typography>
-
-                <Box component="form" className="loginForm" onSubmit={handleSubmit}>
-                    <TextField
-                        label="Email address"
-                        type="email"
-                        variant="outlined"
-                        fullWidth
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                    />
-                    <TextField
-                        label="Password"
-                        type="password"
-                        variant="outlined"
-                        fullWidth
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                    />
-                    {loginError && (
-                        <Typography color="error" variant="body2">
-                            {loginError}
-                        </Typography>
-                    )}
-                    <Button
-                        sx={{background: "#e65100"}}
-                        type="submit"
-                        variant="contained"
-                        className="submitButton"
-                        disabled={isLoggingIn}
-                    >
-                        {isLoggingIn ? <CircularProgress size={20} sx={{ color: '#fff' }} /> : 'Log in'}
-                    </Button>
-                </Box>
-
+                <Typography className="tagline">
+                    Catch the news that truly matters, explore books, skim their summaries and bring your favourites home, all from one cozy corner.
+                </Typography>
 
                 <Box className="socialButtons">
                     <Button sx={{color: "#e65100", textTransform: "none"}} variant="outlined" className="socialButton" startIcon={<GoogleIcon />} onClick={handleGoogleLogin}>
                         Continue with Google
                     </Button>
-                    <Button sx={{color: "#e65100", textTransform: "none"}} variant="outlined" className="socialButton" startIcon={<PhoneAndroidIcon />}>
+                    <Typography className="divider">Or</Typography>
+                    <Button sx={{color: "#e65100", textTransform: "none"}} variant="outlined" className="socialButton" startIcon={<PhoneAndroidIcon />} onClick={handlePhoneLogin}>
                         Continue with Phone
                     </Button>
                 </Box>
 
-                <Typography className="divider">Or</Typography>
-
-                <Box className="signupPrompt">
-                    <a
-                        style={{color: "#e65100", textTransform: "none"}}
-                        onClick={(event) => {
-                            event.preventDefault();
-                            setIsRegisterOpen(true);
-                        }}
-                    >
-                        create an account manually
-                    </a>
-                </Box>
             </Box>
                 )
             }
-
-            <UserRegister open={isRegisterOpen} onClose={() => setIsRegisterOpen(false)} />
         </div>
     )
 }

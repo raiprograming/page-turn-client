@@ -1,0 +1,104 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 18px;
+    border: 1.5px dashed var(--primary-color);
+    border-radius: 20px;
+    background: linear-gradient(160deg, rgba(230, 81, 0, 0.07), #f3eee6 60%);
+}
+
+.iconBadge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.heading {
+    margin: 0;
+    color: var(--text-h);
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.subheading {
+    margin: -8px 0 0;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.label {
+    color: var(--text-h);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.optional {
+    color: var(--text);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.input {
+    padding: 6px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    font-family: var(--serif) !important;
+    font-size: 16px !important;
+}
+
+.input:focus-within {
+    border-color: var(--primary-color);
+}
+
+.errorText {
+    font-size: 13px !important;
+}
+
+.submitButton {
+    padding: 10px 20px !important;
+    border-radius: 999px !important;
+    background: var(--primary-color) !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+}
+
+.submitButton:disabled {
+    opacity: 0.7;
+}
+
+.successCard {
+    align-items: center;
+    border-style: solid;
+    text-align: center;
+}
+
+.successIcon {
+    color: var(--primary-color);
+    font-size: 40px !important;
+}
+
+.successText {
+    color: var(--text-h);
+    font-family: var(--serif) !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+}

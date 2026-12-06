@@ -10,6 +10,7 @@ import Books from './components/Admin/Books/Books';
 import ProtectedAdminRoute from './hooks/ProtectedAdminRoute';
 import ProtectedUserRoute from './hooks/ProtectedUserRoute';
 import News from './components/Admin/News/News';
+import Requests from './components/Admin/Requests/Requests';
 import Read from './components/Read/Read';
 import ReadBook from './components/ReadBook/ReadBook';
 
@@ -30,6 +31,7 @@ function App() {
             <Route path="books" element={<Books />} />
             <Route path="books/:id" element={<BookPage />} />
             <Route path="news" element={<News />} />
+            <Route path="requests" element={<Requests />} />
           </Route>
         </Route>
       </Routes>

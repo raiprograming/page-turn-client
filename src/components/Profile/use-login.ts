@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { authService } from '../../api';
+import useToast from '../Toast/use-toast';
 
 // Returns the URL the user originally tried to open (saved by ProtectedUserRoute), defaulting to home.
 const consumeRedirectPath = () => {
@@ -9,6 +10,7 @@ const consumeRedirectPath = () => {
 };
 
 function useLogin(code: string) {
+    const { showToast } = useToast();
     const [isLoggingIn, setIsLoggingIn] = useState(false);
     const [loginError, setLoginError] = useState<string | null>(null);
 
@@ -69,13 +71,15 @@ function useLogin(code: string) {
         }
     };
 
+    const handlePhoneLogin = () => showToast('OTP service is unavailable at the moment, please try logging in with Google', 'warning');
+
     useEffect(() => {
         if (code) {
             handleLogin();
         }
     }, [code]);
 
-    return { handleEmailLogin, isLoggingIn, loginError };
+    return { handleEmailLogin, isLoggingIn, loginError, handlePhoneLogin };
 }
 
 export default useLogin;

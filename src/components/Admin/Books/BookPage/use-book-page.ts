@@ -2,6 +2,7 @@ import { useEffect, useState, type SyntheticEvent } from 'react';
 import type { FormikHelpers } from 'formik';
 import { ASSET_ENDPOINTS, assetService, bookService, type Book, type BookDetails, type BookPage } from '../../../../api';
 import { API_BASE_URL } from '../../../../api/config';
+import useToast from '../../../Toast/use-toast';
 
 export interface PageFormValues {
     title: string;
@@ -72,13 +73,11 @@ function extractAssetFilename(url: string): string {
 }
 
 function useBookPage(bookId: string | undefined) {
+    const { showToast } = useToast();
     const [book, setBook] = useState<Book | null>(null);
     const [pages, setPages] = useState<PageEntry[]>([]);
     const [loading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
-    const [toastMessage, setToastMessage] = useState('');
-    const [toastSeverity, setToastSeverity] = useState<'success' | 'error'>('success');
-    const [isToastOpen, setIsToastOpen] = useState(false);
     const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
     useEffect(() => {
@@ -132,9 +131,6 @@ function useBookPage(bookId: string | undefined) {
         };
     }, [bookId]);
 
-    const closeToast = () => {
-        setIsToastOpen(false);
-    };
 
     // Adds a blank page form; it is only persisted once the user saves it.
     const handleAddPage = () => {
@@ -155,20 +151,14 @@ function useBookPage(bookId: string | undefined) {
             const response = await bookService.deleteBookPage(pageEntry.pageId);
 
             if (bookService.isBookError(response)) {
-                setToastSeverity('error');
-                setToastMessage(response.error);
-                setIsToastOpen(true);
+                showToast(response.error, 'error');
                 return;
             }
 
             setPages((previousPages) => previousPages.filter((entry) => entry.key !== key));
-            setToastSeverity('success');
-            setToastMessage('Page removed successfully.');
-            setIsToastOpen(true);
+            showToast('Page removed successfully.', 'success');
         } catch (error: unknown) {
-            setToastSeverity('error');
-            setToastMessage(error instanceof Error ? error.message : 'Failed to remove page.');
-            setIsToastOpen(true);
+            showToast(error instanceof Error ? error.message : 'Failed to remove page.', 'error');
         }
     };
 
@@ -206,9 +196,7 @@ function useBookPage(bookId: string | undefined) {
                 });
 
                 if (bookService.isBookError(response)) {
-                    setToastSeverity('error');
-                    setToastMessage(response.error);
-                    setIsToastOpen(true);
+                    showToast(response.error, 'error');
                     return;
                 }
 
@@ -217,13 +205,9 @@ function useBookPage(bookId: string | undefined) {
                 );
                 formikHelpers.resetForm({ values: { ...values, imageUrl } });
 
-                setToastSeverity('success');
-                setToastMessage('Page saved successfully.');
-                setIsToastOpen(true);
+                showToast('Page saved successfully.', 'success');
             } catch (error: unknown) {
-                setToastSeverity('error');
-                setToastMessage(error instanceof Error ? error.message : 'Failed to save page.');
-                setIsToastOpen(true);
+                showToast(error instanceof Error ? error.message : 'Failed to save page.', 'error');
             }
         };
 
@@ -238,10 +222,6 @@ function useBookPage(bookId: string | undefined) {
         pages,
         loading,
         errorMessage,
-        toastMessage,
-        toastSeverity,
-        isToastOpen,
-        closeToast,
         handleAddPage,
         handleRemovePage,
         handleSavePage,
