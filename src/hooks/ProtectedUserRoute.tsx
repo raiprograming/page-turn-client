@@ -1,12 +1,11 @@
-import { Navigate, Outlet, useLocation } from "react-router";
-import IsUserLoggedIn from "../helpers/IsUserLoggedIn";
+import { Navigate, Outlet } from "react-router";
+import useProtectedUserRoute from "./use-protected-user-route";
 
 function ProtectedUserRoute({ fallbackPath = '/profile' }) {
-  const location = useLocation();
+  const { isLoggedIn, rememberRedirect } = useProtectedUserRoute();
 
-  if (!IsUserLoggedIn()) {
-    // Remembered so use-login can send the user back after login (survives the Google redirect)
-    sessionStorage.setItem('postLoginRedirect', location.pathname + location.search);
+  if (!isLoggedIn) {
+    rememberRedirect();
     return <Navigate to={fallbackPath} replace />;
   }
 

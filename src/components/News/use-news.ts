@@ -5,7 +5,7 @@ import { buildAssetUrl } from '../Admin/News/use-news';
 import { shareNews } from './share-news';
 import useToast from '../Toast/use-toast';
 
-// Query param used to deep-link into a single news item, e.g. /intelligence?meta=<newsId>.
+// Query param used to deep-link into a single news item, e.g. /news?meta=<newsId>.
 const META_PARAM = 'meta';
 
 // Minimum interval between scroll-triggered navigations to avoid firing on every wheel tick.
@@ -13,7 +13,7 @@ const SCROLL_THROTTLE_MS = 600;
 // Minimum horizontal wheel delta required to treat the gesture as an intentional scroll.
 const SCROLL_DELTA_THRESHOLD = 10;
 
-function useIntelligence() {
+function useNews() {
     const { showToast } = useToast();
     const [searchParams, setSearchParams] = useSearchParams();
     const initialPage = Number(searchParams.get('page')) || 1;
@@ -188,7 +188,7 @@ function useIntelligence() {
 
 
     const handleSave = () => {
-        showToast('Intelligence saved for you');
+        showToast('News saved for you');
     };
 
     const handleShare = async () => {
@@ -223,4 +223,4 @@ function useIntelligence() {
     };
 }
 
-export default useIntelligence;
+export default useNews;

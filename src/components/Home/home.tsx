@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { Box, Button, Card, CardContent, Typography } from "@mui/material";
 import BoltOutlinedIcon from "@mui/icons-material/BoltOutlined";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
@@ -29,11 +30,21 @@ import ctaMockup from "../../assets/home/cta/mockup.svg";
 import qrCode from "../../assets/home/cta/qr.png";
 import styles from "./home.module.css";
 
-const features = ["Daily Intelligence", "Readers Room", "Books Marketplace"];
+const features = [
+    { label: "Daily Intelligence", to: "/news" },
+    { label: "Readers Room", to: "/read" },
+    { label: "Books Marketplace" , to: "/library"},
+];
 
-const platformLinks = ["Daily Intelligence", "Readers Room", "Books Marketplace", "Buy Books", "Sell Books", "Rent Books", "Donate Books", "Download App"];
-const companyLinks = ["About Us", "Our Mission", "Careers", "Blogs", "Press Kit", "Contact Us", "FAQs"];
-const legalLinks = ["Privacy Policy", "Terms & Conditions", "Refund Policy", "Community Guidelines", "Copyright Policy", "Help Center", "Support", "Report an Issue"];
+const platformLinks: { label: string; to?: string }[] = [
+    { label: "Daily Intelligence", to: "/news" },
+    { label: "Readers Room", to: "/read" },
+    { label: "Books Marketplace", to: "/library"},
+    ...["Buy Books", "Sell Books", "Rent Books", "Donate Books", "Download App"].map((label) => ({ label })),
+];
+const toLinks = (labels: string[]): { label: string; to?: string }[] => labels.map((label) => ({ label }));
+const companyLinks = toLinks(["About Us", "Our Mission", "Careers", "Blogs", "Press Kit", "Contact Us", "FAQs"]);
+const legalLinks = toLinks(["Privacy Policy", "Terms & Conditions", "Refund Policy", "Community Guidelines", "Copyright Policy", "Help Center", "Support", "Report an Issue"]);
 const footerBottomLinks = ["Privacy Policy", "Terms & Conditions", "Cookie Policy", "Disclaimer"];
 
 const footerColumns = [
@@ -68,7 +79,7 @@ function Home() {
             <p className={styles.footerDownloadTitle}>Download the App</p>
             <Box className={styles.footerDownloadRow}>
                 <Box className={styles.footerQr}>
-                    <img src={qrCode} alt="Scan to download the PageTurn app" />
+                    <img src={qrCode} alt="Scan to download the PageTurn app" loading="lazy" decoding="async" />
                 </Box>
                 <Box className={styles.footerStoreButtons}>
                     <Button className={styles.footerStoreButtonDark} disableElevation>
@@ -116,16 +127,16 @@ function Home() {
 
                 <Box component="ul" className={styles.features}>
                     {features.map((feature) => (
-                        <li key={feature}>
+                        <li key={feature.label}>
                             <span className={styles.dot} />
-                            {feature}
+                            {feature.to ? <Link to={feature.to} style={{ color: "inherit", textDecoration: "none" }}>{feature.label}</Link> : feature.label}
                         </li>
                     ))}
                 </Box>
             </Box>
 
             <Box className={styles.visualWrapper}>
-                <img src={heroVisual} alt="PageTurn platform preview across web and mobile" className={styles.visual} />
+                <img src={heroVisual} alt="PageTurn platform preview across web and mobile" className={styles.visual} fetchPriority="high" decoding="async" />
             </Box>
         </Box>
 
@@ -179,9 +190,9 @@ function Home() {
                             </Box>
                         </Box>
 
-                        <a href="#" className={styles.cardLink}>
+                        <Link to="/news" className={styles.cardLink}>
                             Explore Daily Intelligence <ArrowForwardIcon fontSize="inherit" />
-                        </a>
+                        </Link>
                     </CardContent>
                 </Card>
 
@@ -222,9 +233,9 @@ function Home() {
                             </Box>
                         </Box>
 
-                        <a href="#" className={styles.cardLink}>
+                        <Link to="/read" className={styles.cardLink}>
                             Explore Readers Room <ArrowForwardIcon fontSize="inherit" />
-                        </a>
+                        </Link>
                     </CardContent>
                 </Card>
 
@@ -269,9 +280,10 @@ function Home() {
                             </Box>
                         </Box>
 
-                        <a href="#" className={styles.cardLink}>
+                        <Link to="/library" className={styles.cardLink}>
                             Visit Marketplace <ArrowForwardIcon fontSize="inherit" />
-                        </a>
+                        </Link>
+
                     </CardContent>
                 </Card>
             </Box>
@@ -344,12 +356,12 @@ function Home() {
 
             <Box className={styles.ctaGrid}>
                 <Box className={styles.ctaMockup}>
-                    <img src={ctaMockup} alt="PageTurn web and mobile app preview" />
+                    <img src={ctaMockup} alt="PageTurn web and mobile app preview" loading="lazy" decoding="async" />
                 </Box>
 
                 <Box className={styles.downloadPanel}>
                     <Box className={styles.qrCode}>
-                        <img src={qrCode} alt="Scan to download the PageTurn app" />
+                        <img src={qrCode} alt="Scan to download the PageTurn app" loading="lazy" decoding="async" />
                     </Box>
                     <Box>
                         <p className={styles.downloadTitle}>Download the App</p>
@@ -417,8 +429,8 @@ function Home() {
                         <hr className={styles.footerColumnUnderline} />
                         <Box component="ul" className={styles.footerLinks}>
                             {column.links.map((link) => (
-                                <li key={link}>
-                                    <a href="#">{link}</a>
+                                <li key={link.label}>
+                                    {link.to ? <Link to={link.to}>{link.label}</Link> : <a href="#">{link.label}</a>}
                                 </li>
                             ))}
                         </Box>

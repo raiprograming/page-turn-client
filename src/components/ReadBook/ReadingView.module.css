@@ -174,13 +174,13 @@
 .completeQuote {
     margin: 0;
     color: var(--text-h);
-    font-size: 20px;
+    font-size: 18px;
     font-style: italic;
     line-height: 1.6;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     display: -webkit-box;
-    -webkit-line-clamp: 5;
+    -webkit-line-clamp: 7;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }

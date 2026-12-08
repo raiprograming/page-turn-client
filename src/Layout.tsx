@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
 import { AppBar, Avatar, Box, Button, IconButton, Toolbar, Typography } from '@mui/material'
-import { AccountCircle, HomeOutlined, LibraryBooksOutlined, NewspaperOutlined, PersonOutlined } from '@mui/icons-material'
+import { AccountCircle, HomeOutlined, LibraryBooksOutlined, NewspaperOutlined } from '@mui/icons-material'
 import './App.css'
 import { Outlet, useNavigate } from 'react-router'
 import PageturnIcon from './assets/pageturn-text-icon.svg';
 import { useAppSelector } from './store/hooks'
 import { useLayout } from './use-layout'
+import LibraryBooksIcon from '@mui/icons-material/LibraryBooks';
 
 const navItems = [
   { label: 'Home', icon: <HomeOutlined /> },
   { label: 'Read', icon: <LibraryBooksOutlined /> },
-  { label: 'Intelligence', icon: <NewspaperOutlined /> },
-  { label: 'Profile', icon: <PersonOutlined /> },
+  { label: 'News', icon: <NewspaperOutlined /> },
+  { label: 'Library', icon: <LibraryBooksIcon /> },
 ]
 
 const formatBottomLabel = (label: string) => label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()

@@ -2,11 +2,11 @@ import { Box, Typography } from '@mui/material';
 import LightbulbOutlinedIcon from '@mui/icons-material/LightbulbOutlined';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined';
-import useIntelligenceDetail from './use-intelligence-detail';
-import styles from './IntelligenceDetails.module.css';
+import useNewsDetail from './use-news-detail';
+import styles from './NewsDetails.module.css';
 
-function IntelligenceDetail() {
-    const { news, loading, errorMessage, getCoverImageUrl, handleSave, handleShare } = useIntelligenceDetail();
+function NewsDetail() {
+    const { news, loading, errorMessage, getCoverImageUrl, handleSave, handleShare } = useNewsDetail();
 
     if (loading) {
         return (
@@ -73,4 +73,4 @@ function IntelligenceDetail() {
     );
 }
 
-export default IntelligenceDetail;
+export default NewsDetail;

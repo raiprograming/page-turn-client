@@ -3,7 +3,8 @@ import { useLocation, useNavigate } from 'react-router'
 const navPaths: Record<string, string> = {
   Home: '/',
   Read: '/read',
-  Intelligence: '/intelligence',
+  News: '/news',
+  Library: '/library',
   Profile: '/profile',
 }
 

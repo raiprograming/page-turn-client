@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 import { newsService, type NewsListItem } from '../../api';
 import { buildAssetUrl } from '../Admin/News/use-news';
-import { shareNews } from '../Intelligence/share-news';
+import { shareNews } from '../News/share-news';
 import useToast from '../Toast/use-toast';
 
-function useIntelligenceDetail() {
+function useNewsDetail() {
     const { showToast } = useToast();
     const { meta: newsId } = useParams<{ meta: string }>();
 
@@ -65,7 +65,7 @@ function useIntelligenceDetail() {
 
 
     const handleSave = () => {
-        showToast('Intelligence saved for you');
+        showToast('News saved for you');
     };
 
     const handleShare = async () => {
@@ -86,4 +86,4 @@ function useIntelligenceDetail() {
     };
 }
 
-export default useIntelligenceDetail;
+export default useNewsDetail;

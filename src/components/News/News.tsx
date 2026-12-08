@@ -6,15 +6,15 @@ import LightbulbOutlinedIcon from '@mui/icons-material/LightbulbOutlined';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined';
-import useIntelligence from './use-intelligence';
-import styles from './intelligence.module.css';
+import useNews from './use-news';
+import styles from './news.module.css';
 
 interface TinderCardApi {
     swipe: (dir?: 'left' | 'right' | 'up' | 'down') => Promise<void>;
     restoreCard: () => Promise<void>;
 }
 
-function Intelligence() {
+function News() {
     const {
         currentNews,
         hasMoreNews,
@@ -29,7 +29,7 @@ function Intelligence() {
         getCoverImageUrl,
         reloadFromStart,
         exitSpecificView,
-    } = useIntelligence();
+    } = useNews();
     const cardRef = useRef<TinderCardApi | null>(null);
 
     const handleSwipeNext = () => {
@@ -52,7 +52,7 @@ function Intelligence() {
     if (loading) {
         return (
             <Box className={styles.page}>
-                <Typography className={styles.statusText}>Loading intelligence feed...</Typography>
+                <Typography className={styles.statusText}>Loading news feed...</Typography>
             </Box>
         );
     }
@@ -110,7 +110,7 @@ function Intelligence() {
                     </Box>
 
                     <Box className={styles.readMore}>
-                        <Link to={`/intelligence/${currentNews._id}`} className={`${styles.link} ${styles.readMoreLink}`}>
+                        <Link to={`/news/${currentNews._id}`} className={`${styles.link} ${styles.readMoreLink}`}>
                             Click here
                         </Link>
                     </Box>
@@ -138,4 +138,4 @@ function Intelligence() {
     );
 }
 
-export default Intelligence;
+export default News;

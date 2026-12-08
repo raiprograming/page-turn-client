@@ -52,7 +52,6 @@ function ReadingView({ pages, totalPages, coverImageUrl, readDuration, bookName,
                     {lastImageUrl && <img src={lastImageUrl} alt={bookName} className={styles.completeImage} draggable={false} />}
                     <p className={styles.completeLabel}>Your Journey is complete</p>
                     <p className={styles.completeQuote}>{currentPage.summary}</p>
-                    <img src={PageturnTextIcon} alt="PageTurn" className={styles.completeIcon} />
                     <div className={styles.journeyStats}>
                         <div className={styles.journeyStat}>
                             <span className={styles.journeyLabel}>The full novel</span>
