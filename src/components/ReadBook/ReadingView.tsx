@@ -5,7 +5,6 @@ import type { BookPage } from '../../api';
 import { buildAssetUrl } from '../Admin/Books/use-books';
 import readStyles from '../Read/read.module.css';
 import styles from './ReadingView.module.css';
-import PageturnTextIcon from '../../assets/pageturn-text-icon.svg';
 import useReadingView from './use-reading-view';
 import OrderBookModal from './OrderBook/OrderBookModal';
 
