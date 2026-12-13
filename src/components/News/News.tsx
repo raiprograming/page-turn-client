@@ -6,6 +6,7 @@ import LightbulbOutlinedIcon from '@mui/icons-material/LightbulbOutlined';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined';
+import HpCategoryList from '../HpCategoryList/HpCategoryList';
 import useNews from './use-news';
 import styles from './news.module.css';
 
@@ -27,7 +28,7 @@ function News() {
         handleSave,
         handleShare,
         getCoverImageUrl,
-        reloadFromStart,
+        startFresh,
         exitSpecificView,
     } = useNews();
     const cardRef = useRef<TinderCardApi | null>(null);
@@ -49,9 +50,19 @@ function News() {
         handleScroll(event.deltaX);
     };
 
+    const renderFilterRow = (showDot: boolean) => (
+        <Box className={styles.filterRow}>
+            <Box className={styles.filterList}>
+                <HpCategoryList entity="news" type="category" itemBackground="#f3f4f6" />
+            </Box>
+            {showDot && currentNews && <span data-type={currentNews.criticality} className={styles.liveDot} />}
+        </Box>
+    );
+
     if (loading) {
         return (
             <Box className={styles.page}>
+                {renderFilterRow(false)}
                 <Typography className={styles.statusText}>Loading news feed...</Typography>
             </Box>
         );
@@ -60,6 +71,7 @@ function News() {
     if (errorMessage) {
         return (
             <Box className={styles.page}>
+                {renderFilterRow(false)}
                 <Typography className={styles.statusText} color="error">
                     {errorMessage}
                 </Typography>
@@ -70,8 +82,9 @@ function News() {
     if (!hasMoreNews || !currentNews) {
         return (
             <Box className={styles.page} onWheel={handleWheel}>
+                {renderFilterRow(false)}
                 <Typography className={styles.statusText}>You're all caught up. No more news for now.</Typography>
-                <button type="button" className={`${styles.link} ${styles.startFreshAction}`} onClick={reloadFromStart}>
+                <button type="button" className={`${styles.link} ${styles.startFreshAction}`} onClick={startFresh}>
                     Start fresh
                 </button>
             </Box>
@@ -80,6 +93,14 @@ function News() {
 
     return (
         <Box className={styles.page} onWheel={handleWheel}>
+            {/* {renderFilterRow(true)} */}
+            <Box className={styles.filterRow}>
+            <Box className={styles.filterList}>
+                <HpCategoryList entity="news" type="category" itemBackground="#f3f4f6" />
+            </Box>
+            {currentNews && <span data-type={currentNews.criticality} className={styles.liveDot} />}
+        </Box>
+            <Box className={styles.feed}>
             <TinderCard
                 ref={cardRef}
                 key={currentNews._id ?? currentNews.title}
@@ -90,14 +111,12 @@ function News() {
                 preventSwipe={isAtFirstItem ? ['up', 'down', 'right'] : ['up', 'down']}
             >
                 <Box className={styles.card}>
-                    <Box className={styles.categoryRow}>
-                        <Typography className={styles.category}>{currentNews.category}</Typography>
-                        <span data-type={currentNews.criticality} className={styles.liveDot} />
-                    </Box>
-
                     <Box className={styles.titleRow}>
                         <Typography className={styles.title}>{currentNews.title}</Typography>
-                        <Typography className={styles.meta}>{currentNews.readDuration}</Typography>
+                        <Box className={styles.metaRow}>
+                            <Typography className={styles.category}>{currentNews.category}</Typography>
+                            <Typography className={styles.meta}>{"- "}{currentNews.readDuration}</Typography>
+                        </Box>
                     </Box>
 
 
@@ -111,7 +130,7 @@ function News() {
 
                     <Box className={styles.readMore}>
                         <Link to={`/news/${currentNews._id}`} className={`${styles.link} ${styles.readMoreLink}`}>
-                            Click here
+                            Click here to read more
                         </Link>
                     </Box>
 
@@ -134,6 +153,7 @@ function News() {
                     </Box>
                 </Box>
             </TinderCard>
+            </Box>
         </Box>
     );
 }

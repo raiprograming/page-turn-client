@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { newsService, type NewsListItem } from '../../api';
 import { buildAssetUrl } from '../Admin/News/use-news';
+import { CATEGORY_PARAM } from '../HpCategoryList/use-hp-category-list';
 import { shareNews } from './share-news';
 import useToast from '../Toast/use-toast';
 
@@ -17,10 +18,13 @@ function useNews() {
     const { showToast } = useToast();
     const [searchParams, setSearchParams] = useSearchParams();
     const initialPage = Number(searchParams.get('page')) || 1;
+    const category = searchParams.get(CATEGORY_PARAM) ?? '';
     const metaNewsId = searchParams.get(META_PARAM);
     const isSpecificView = Boolean(metaNewsId);
 
-    const [activePage, setActivePage] = useState(initialPage);
+    // Page belongs to the category it was loaded for, so changing category restarts from page 1.
+    const [pageState, setPageState] = useState({ category, page: initialPage });
+    const activePage = pageState.category === category ? pageState.page : 1;
     const [reloadKey, setReloadKey] = useState(0);
     const [newsList, setNewsList] = useState<NewsListItem[]>([]);
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -40,7 +44,7 @@ function useNews() {
             setErrorMessage('');
 
             try {
-                const response = await newsService.getNewsList(activePage);
+                const response = await newsService.getNewsList(activePage, category || undefined);
 
                 if (!isActive) {
                     return;
@@ -69,7 +73,23 @@ function useNews() {
         return () => {
             isActive = false;
         };
-    }, [activePage, reloadKey]);
+    }, [activePage, category, reloadKey]);
+
+    // Picking a category leaves the deep-linked news view and returns to the filtered feed.
+    const previousCategoryRef = useRef(category);
+
+    useEffect(() => {
+        if (previousCategoryRef.current === category) {
+            return;
+        }
+
+        previousCategoryRef.current = category;
+        setSearchParams((previousParams) => {
+            const nextParams = new URLSearchParams(previousParams);
+            nextParams.delete(META_PARAM);
+            return nextParams;
+        });
+    }, [category, setSearchParams]);
 
     // Loads a single news item by id whenever the `meta` query param is present.
     useEffect(() => {
@@ -161,8 +181,22 @@ function useNews() {
 
     // Restarts the feed from page 1, used when scrolling away from the "caught up" screen.
     const reloadFromStart = () => {
-        setActivePage(1);
+        setPageState({ category, page: 1 });
         setReloadKey((previousKey) => previousKey + 1);
+    };
+
+    // "Start fresh" also drops any applied category filter; changing the param triggers the reload itself.
+    const startFresh = () => {
+        if (!category) {
+            reloadFromStart();
+            return;
+        }
+
+        setSearchParams((previousParams) => {
+            const nextParams = new URLSearchParams(previousParams);
+            nextParams.delete(CATEGORY_PARAM);
+            return nextParams;
+        });
     };
 
     // Handles horizontal wheel scroll: scrolling left goes to the previous item,
@@ -219,6 +253,7 @@ function useNews() {
         handleShare,
         getCoverImageUrl,
         reloadFromStart,
+        startFresh,
         exitSpecificView,
     };
 }

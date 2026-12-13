@@ -1,0 +1,97 @@
+.list {
+    --fade-size: 48px;
+    --fade-left: 0px;
+    --fade-right: 0px;
+
+    display: flex;
+    gap: 0px 10px;
+    /* padding: 2px 2px 8px; */
+    overflow-x: auto;
+    white-space: nowrap;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 var(--fade-left),
+        #000 calc(100% - var(--fade-right)),
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 var(--fade-left),
+        #000 calc(100% - var(--fade-right)),
+        transparent 100%
+    );
+}
+
+/* Edges fade out only on the side that still has hidden items, hinting at more content. */
+.scrollable[data-fade-left='true'] {
+    --fade-left: var(--fade-size);
+}
+
+.scrollable[data-fade-right='true'] {
+    --fade-right: var(--fade-size);
+}
+
+/* Thin scrollbar that stays invisible until the list is actually being scrolled. */
+.scrollable {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.scrollable.scrolling {
+    scrollbar-color: var(--primary-color) transparent;
+}
+
+.scrollable::-webkit-scrollbar {
+    height: 4px;
+}
+
+.scrollable::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollable::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: transparent;
+    transition: background 0.2s;
+}
+
+.scrollable.scrolling::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+}
+
+.item {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border: 1px solid var(--line, #e8e0d4);
+    border-radius: 999px;
+    background: var(--item-bg, #f3eee6);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    scroll-snap-align: center;
+    transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.item:active {
+    transform: scale(0.96);
+}
+
+.selected {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.skeleton {
+    flex: 0 0 auto;
+    height: 36px;
+    border-radius: 999px;
+    background: var(--line, #e8e0d4);
+    opacity: 0.6;
+}

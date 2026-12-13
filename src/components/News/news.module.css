@@ -31,19 +31,39 @@
     padding: 10px 16px 8px 16px;
     /* border-radius: 20px; */
     background: #fff;
-    border: 1px solid var(--border);
+    /* border: 1px solid var(--border); */
     box-shadow: var(--shadow);
     cursor: grab;
     overflow: hidden;
 }
 
-.categoryRow {
+.filterRow {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 0px 8px;
     flex-shrink: 0;
-    /* max-height: 2%; */
-    flex: 2;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 4px 12px 0;
+    min-width: 0;
+    background-color: white;
+}
+
+.filterList {
+    flex: 1;
+    min-width: 0;
+}
+
+.feed {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+.metaRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .category {

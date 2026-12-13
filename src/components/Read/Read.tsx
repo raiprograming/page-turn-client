@@ -1,3 +1,4 @@
+import HpCategoryList from '../HpCategoryList/HpCategoryList';
 import BooksListSection from './BooksListSection';
 import BooksOfTheDay from './BooksOfTheDay';
 import ExploreLibrary from './ExploreLibrary';
@@ -32,6 +33,8 @@ function Read() {
                 <h1 className={styles.pageTitle}>Readers Room</h1>
                 <p className={styles.pageSubtitle}>Great books. Less time. More understanding.</p>
             </header>
+
+            <HpCategoryList entity="book" type="category" />
 
             <SearchBox
                 value={searchInput}

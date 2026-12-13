@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent, type UIEvent } from 'react';
 import { useSearchParams } from 'react-router';
 import { bookService, type Book } from '../../api';
+import { CATEGORY_PARAM } from '../HpCategoryList/use-hp-category-list';
 
 const PAGE_SIZE = 8;
 const SEARCH_PARAM = 'search';
@@ -37,10 +38,12 @@ async function fetchBooks(body: Parameters<typeof bookService.listBooks>[0]): Pr
 function useBook() {
     const [searchParams, setSearchParams] = useSearchParams();
     const searchValue = searchParams.get(SEARCH_PARAM)?.trim() ?? '';
+    const category = searchParams.get(CATEGORY_PARAM) ?? '';
+    // Search and category together identify a result set; any change restarts from page 1.
+    const queryKey = `${searchValue}\u0000${category}`;
 
     const [searchInput, setSearchInput] = useState(searchValue);
-    // Page is tied to the search it belongs to, so a new search always starts from page 1.
-    const [pageState, setPageState] = useState({ search: searchValue, page: 1 });
+    const [pageState, setPageState] = useState({ search: queryKey, page: 1 });
     const [activeIndex, setActiveIndex] = useState(0);
     const [booksOfTheDay, setBooksOfTheDay] = useState<BooksState>(initialBooksState);
     const [resultsState, setResultsState] = useState<SearchResultsState>({
@@ -50,10 +53,11 @@ function useBook() {
     });
     const observerRef = useRef<IntersectionObserver | null>(null);
     const libraryObserverRef = useRef<IntersectionObserver | null>(null);
-    const [libraryPage, setLibraryPage] = useState(1);
+    const [libraryPageState, setLibraryPageState] = useState({ category, page: 1 });
     const [libraryState, setLibraryState] = useState<LibraryState>(initialLibraryState);
-    const page = pageState.search === searchValue ? pageState.page : 1;
-    const isCurrentSearch = resultsState.search === searchValue;
+    const page = pageState.search === queryKey ? pageState.page : 1;
+    const libraryPage = libraryPageState.category === category ? libraryPageState.page : 1;
+    const isCurrentSearch = resultsState.search === queryKey;
     const searchResults = {
         books: isCurrentSearch ? resultsState.books : [],
         loading: !isCurrentSearch || resultsState.loading,
@@ -76,7 +80,7 @@ function useBook() {
             setBooksOfTheDay({ books: [], loading: true, errorMessage: '' });
 
             try {
-                const books = await fetchBooks({ search: '', category: '' });
+                const books = await fetchBooks({ search: '', category });
 
                 if (isActive) {
                     setBooksOfTheDay({ books, loading: false, errorMessage: '' });
@@ -97,7 +101,7 @@ function useBook() {
         return () => {
             isActive = false;
         };
-    }, [searchValue]);
+    }, [searchValue, category]);
 
     useEffect(() => {
         if (!searchValue) {
@@ -108,20 +112,20 @@ function useBook() {
 
         const load = async () => {
             setResultsState((previous) => ({
-                books: previous.search === searchValue && page > 1 ? previous.books : [],
-                search: searchValue,
+                books: previous.search === queryKey && page > 1 ? previous.books : [],
+                search: queryKey,
                 hasMore: false,
                 loading: true,
                 errorMessage: '',
             }));
 
             try {
-                const books = await fetchBooks({ search: searchValue, page, limit: PAGE_SIZE });
+                const books = await fetchBooks({ search: searchValue, category, page, limit: PAGE_SIZE });
 
                 if (isActive) {
                     setResultsState((previous) => ({
                         books: page > 1 ? [...previous.books, ...books] : books,
-                        search: searchValue,
+                        search: queryKey,
                         hasMore: books.length === PAGE_SIZE,
                         loading: false,
                         errorMessage: '',
@@ -131,7 +135,7 @@ function useBook() {
                 if (isActive) {
                     setResultsState((previous) => ({
                         books: page > 1 ? previous.books : [],
-                        search: searchValue,
+                        search: queryKey,
                         hasMore: false,
                         loading: false,
                         errorMessage: error instanceof Error ? error.message : 'Failed to load books.',
@@ -145,12 +149,12 @@ function useBook() {
         return () => {
             isActive = false;
         };
-    }, [searchValue, page]);
+    }, [searchValue, category, queryKey, page]);
 
-    // Explore Library: the unfiltered list, shown only without a search. Reset when a search starts.
+    // Explore Library: shown only without a search. Reset when a search starts.
     useEffect(() => {
         if (searchValue) {
-            setLibraryPage(1);
+            setLibraryPageState({ category, page: 1 });
             setLibraryState(initialLibraryState);
 
             return;
@@ -167,7 +171,7 @@ function useBook() {
             }));
 
             try {
-                const books = await fetchBooks({ page: libraryPage, limit: PAGE_SIZE });
+                const books = await fetchBooks({ category, page: libraryPage, limit: PAGE_SIZE });
 
                 if (isActive) {
                     setLibraryState((previous) => ({
@@ -194,7 +198,7 @@ function useBook() {
         return () => {
             isActive = false;
         };
-    }, [searchValue, libraryPage]);
+    }, [searchValue, category, libraryPage]);
 
     const loadMoreLibraryRef = useCallback(
         (node: HTMLDivElement | null) => {
@@ -208,14 +212,14 @@ function useBook() {
             libraryObserverRef.current = new IntersectionObserver(
                 (entries) => {
                     if (entries[0].isIntersecting) {
-                        setLibraryPage((previousPage) => previousPage + 1);
+                        setLibraryPageState({ category, page: libraryPage + 1 });
                     }
                 },
                 { rootMargin: '300px' },
             );
             libraryObserverRef.current.observe(node);
         },
-        [libraryState.hasMore, libraryState.loading],
+        [libraryState.hasMore, libraryState.loading, category, libraryPage],
     );
     const handleSearchInputChange = (event: ChangeEvent<HTMLInputElement>) => {
         setSearchInput(event.target.value);
@@ -224,7 +228,17 @@ function useBook() {
     const handleSearchSubmit = () => {
         const trimmedValue = searchInput.trim();
 
-        setSearchParams(trimmedValue ? { [SEARCH_PARAM]: trimmedValue } : {});
+        setSearchParams((previous) => {
+            const next = new URLSearchParams(previous);
+
+            if (trimmedValue) {
+                next.set(SEARCH_PARAM, trimmedValue);
+            } else {
+                next.delete(SEARCH_PARAM);
+            }
+
+            return next;
+        });
     };
 
     const handleSearchKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -246,14 +260,14 @@ function useBook() {
             observerRef.current = new IntersectionObserver(
                 (entries) => {
                     if (entries[0].isIntersecting) {
-                        setPageState({ search: searchValue, page: page + 1 });
+                        setPageState({ search: queryKey, page: page + 1 });
                     }
                 },
                 { rootMargin: '300px' },
             );
             observerRef.current.observe(node);
         },
-        [hasMore, resultsState.loading, searchValue, page],
+        [hasMore, resultsState.loading, queryKey, page],
     );
 
     const handleCarouselScroll = (event: UIEvent<HTMLDivElement>) => {
